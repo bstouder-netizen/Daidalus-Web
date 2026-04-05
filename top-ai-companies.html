@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Top 10 AI Companies</title>
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --panel: #fff;
+      --text: #222;
+      --muted: #888;
+      --accent: #4078c0;
+      --border: rgba(0,0,0,0.08);
+      --good: #46b39a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: 48px 24px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h1 { margin: 0 0 10px; font-size: 2.4rem; }
+    p.subtitle { color: var(--muted); max-width: 760px; line-height: 1.6; }
+    .grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 32px rgba(64,120,192,0.08);
+    }
+    .card h2, .card h3 { margin-top: 0; }
+    .tag {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(64,120,192,0.08);
+      color: var(--accent);
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    ul { padding-left: 18px; margin: 0; }
+    li { margin: 8px 0; color: var(--text); line-height: 1.5; }
+    .muted { color: var(--muted); }
+    .stock {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .stock:last-child { border-bottom: none; }
+    .ticker { font-weight: 700; color: var(--good); }
+    footer {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:1rem; padding-top:24px;">
+      <h1 style="margin:0; font-size:2.2rem;">Top Ai Companies <span style="font-size:1rem; font-weight:400; color:#888;">(May 2026)</span></h1>
+      <a href="https://finance.yahoo.com/quote/NVDA,GOOGL,MSFT,META,AMZN,AI,BBAI,PLTR,TSM,AVGO" target="_blank" rel="noopener" style="font-size:1rem; color:#4078c0; font-weight:500; text-decoration:underline;">Stock Prices</a>
+    </div>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <ul id="companies"></ul>
+    </div>
+  </section>
+
+  <footer>
+    This page is a template. Add live APIs later for real-time stock prices and auto-updated news.
+  </footer>
+
+  <script>
+    // Company data with summaries
+    const companies = [
+      {
+        name: "NVIDIA",
+        url: "https://www.nvidia.com/",
+        ticker: "NVDA",
+        status: "AI hardware leader",
+        summary: "NVIDIA dominates the AI chip market, powering most modern AI models and data centers.",
+        why: "Their GPUs are the backbone of AI infrastructure."
+      },
+      {
+        name: "Alphabet / Google DeepMind",
+        url: "https://deepmind.google/",
+        ticker: "GOOGL",
+        status: "AI research & cloud",
+        summary: "Alphabet’s DeepMind and Google AI teams drive breakthroughs in LLMs, search, and cloud AI services.",
+        why: "They set the pace for foundational AI research and products."
+      },
+      {
+        name: "Microsoft",
+        url: "https://www.microsoft.com/",
+        ticker: "MSFT",
+        status: "Cloud & Copilot",
+        summary: "Microsoft integrates AI across Azure, Office, and Windows, and partners with OpenAI for Copilot.",
+        why: "They bring AI to millions of business and consumer users."
+      },
+      {
+        name: "Meta",
+        url: "https://about.meta.com/",
+        ticker: "META",
+        status: "Open-source AI & infra",
+        summary: "Meta builds open-source LLMs (Llama), AI chips, and leads in AI-powered social platforms.",
+        why: "Their open approach accelerates global AI adoption."
+      },
+      {
+        name: "Amazon",
+        url: "https://www.amazon.com/",
+        ticker: "AMZN",
+        status: "Cloud & retail AI",
+        summary: "Amazon Web Services (AWS) offers AI tools, chips, and powers much of the world’s AI workloads.",
+        why: "AWS is the backbone for startups and enterprises building AI."
+      },
+      {
+        name: "Anthropic",
+        url: "https://www.anthropic.com/",
+        ticker: "-",
+        status: "Frontier LLMs",
+        summary: "Anthropic’s Claude models are among the most advanced, with a focus on safety and reliability.",
+        why: "They push the boundaries of safe, capable AI."
+      },
+      {
+        name: "OpenAI",
+        url: "https://www.openai.com/",
+        ticker: "-",
+        status: "Frontier LLMs",
+        summary: "OpenAI’s GPT models and ChatGPT set the standard for generative AI and developer APIs.",
+        why: "They popularized generative AI for the world."
+      },
+      {
+        name: "xAI",
+        url: "https://x.ai/",
+        ticker: "-",
+        status: "Frontier LLMs",
+        summary: "xAI, founded by Elon Musk, develops Grok and aims for transparent, robust AI models.",
+        why: "They drive competition and innovation in LLMs."
+      },
+      {
+        name: "Databricks",
+        url: "https://www.databricks.com/",
+        ticker: "-",
+        status: "Data & AI platform",
+        summary: "Databricks provides a unified analytics and AI platform for enterprises.",
+        why: "They enable companies to build and deploy AI at scale."
+      },
+      {
+        name: "C3.ai",
+        url: "https://c3.ai/",
+        ticker: "AI",
+        status: "Enterprise AI",
+        summary: "C3.ai delivers AI solutions for large enterprises, especially in energy and manufacturing.",
+        why: "They bring AI to traditional industries."
+      }
+    ];
+
+    // Stock data with Yahoo links and price placeholders
+    const stocks = [
+      { ticker: "NVDA", name: "NVIDIA", url: "https://finance.yahoo.com/quote/NVDA" },
+      { ticker: "GOOGL", name: "Alphabet", url: "https://finance.yahoo.com/quote/GOOGL" },
+      { ticker: "MSFT", name: "Microsoft", url: "https://finance.yahoo.com/quote/MSFT" },
+      { ticker: "META", name: "Meta", url: "https://finance.yahoo.com/quote/META" },
+      { ticker: "AMZN", name: "Amazon", url: "https://finance.yahoo.com/quote/AMZN" },
+      { ticker: "AI", name: "C3.ai", url: "https://finance.yahoo.com/quote/AI" },
+      { ticker: "BBAI", name: "BigBear.ai", url: "https://finance.yahoo.com/quote/BBAI" },
+      { ticker: "PLTR", name: "Palantir", url: "https://finance.yahoo.com/quote/PLTR" },
+      { ticker: "TSM", name: "TSMC", url: "https://finance.yahoo.com/quote/TSM" },
+      { ticker: "AVGO", name: "Broadcom", url: "https://finance.yahoo.com/quote/AVGO" }
+    ];
+
+    // News with links
+    const news = [
+      {
+        title: "Google announced new AI updates in March 2026, including Search Live and Gemini improvements.",
+        url: "https://blog.google/technology/ai/"
+      },
+      {
+        title: "Anthropic raised $30 billion in Series G funding at a $380 billion valuation.",
+        url: "https://www.anthropic.com/news"
+      },
+      {
+        title: "NVIDIA reported record fiscal 2026 revenue and launched the Rubin platform.",
+        url: "https://nvidianews.nvidia.com/"
+      }
+    ];
+
+    const history = [
+      "NVIDIA: founded in 1993, became the backbone of the AI chip market.",
+      "Google DeepMind: founded in 2010, acquired by Google in 2014, merged into Google DeepMind in 2023.",
+      "Microsoft: founded in 1975, now deeply integrated with AI through Azure and Copilot.",
+      "Meta: founded in 2004 as Facebook, rebranded in 2021, and heavily focused on AI infrastructure."
+    ];
+
+    // Render company cards with summaries
+    document.getElementById("companies").innerHTML = companies.map(c => `
+      <div class="company-card">
+        <div class="company-top">
+          <strong><a href="${c.url}" target="_blank" rel="noopener">${c.name}</a></strong>
+          <span class="ticker">(${c.ticker})</span>
+          <span class="muted">${c.status}</span>
+        </div>
+        <p>${c.summary}</p>
+        <small class="muted"><strong>Why it matters:</strong> ${c.why}</small>
+      </div>
+    `).join("");
+    // Add styles for company cards
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .company-card {
+        background: #fff;
+        border: 1px solid #e0e6ef;
+        border-radius: 14px;
+        margin-bottom: 1rem;
+        padding: 0.7rem 1rem 0.7rem 1rem;
+        box-shadow: 0 2px 12px rgba(64,120,192,0.06);
+      }
+      .company-top {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+        margin-bottom: 0.1rem;
+        flex-wrap: wrap;
+      }
+      .company-top strong, .company-top .ticker, .company-top .muted {
+        display: inline;
+        margin-right: 0.2rem;
+      }
+      .company-card .ticker {
+        font-weight: 700;
+        color: #4078c0;
+        font-size: 1rem;
+        margin-left: 0.2rem;
+      }
+      .company-card .muted {
+        color: #888;
+        font-size: 0.92rem;
+        margin-left: 0.2rem;
+        margin-bottom: 0;
+        display: inline;
+      }
+      .company-card p {
+        margin: 0.3rem 0 0.2rem 0;
+        font-size: 0.97rem;
+      }
+      .company-card small {
+        display: block;
+        margin-top: 0.1rem;
+        color: #aaa;
+        font-size: 0.88rem;
+      }
+    `;
+    document.head.appendChild(style);
+
+    // Render stocks with Yahoo links, no price
+    document.getElementById("stocks").innerHTML = stocks.map(s => `
+      <div class="stock"><span><a href="${s.url}" target="_blank" rel="noopener">${s.name}</a></span><span class="ticker">${s.ticker}</span></div>
+    `).join("");
+
+    // Render news as hyperlinks
+    document.getElementById("news").innerHTML = news.map(n => `<li><a href="${n.url}" target="_blank" rel="noopener">${n.title}</a></li>`).join("");
+
+    document.getElementById("history").innerHTML = history.map(h => `<p class="muted">${h}</p>`).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members Area — Daidalos Solutions</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: #f5f6fa;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid #e3e6ef;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-header a {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .logo-image {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+    .btn-outline {
+      background: none;
+      border: 2px solid #273c75;
+      color: #273c75;
+      border-radius: 6px;
+      padding: 0.5rem 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: #273c75;
+      color: #fff;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 3rem 1.5rem 4rem;
+    }
+    .page-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #273c75;
+      margin: 0 0 0.4rem 0;
+      text-align: center;
+    }
+    .page-subtitle {
+      font-size: 1rem;
+      color: #888;
+      margin: 0 0 2.5rem 0;
+      text-align: center;
+    }
+
+    /* Tools grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 680px;
+    }
+    .tool-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(39,60,117,0.08);
+      padding: 2rem 1.8rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: box-shadow 0.2s, transform 0.15s;
+      border: 1px solid #e3e6ef;
+    }
+    .tool-card:hover {
+      box-shadow: 0 8px 32px rgba(39,60,117,0.15);
+      transform: translateY(-2px);
+    }
+    .tool-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.9rem;
+    }
+    .tool-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #273c75;
+      margin-bottom: 0.4rem;
+    }
+    .tool-desc {
+      font-size: 0.9rem;
+      color: #777;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.85rem;
+      color: #aaa;
+      border-top: 1px solid #e3e6ef;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html">
+      <img src="./logo.png" alt="Daidalos Solutions Logo" class="logo-image">
+    </a>
+    <nav class="header-nav">
+      <a href="index.html" class="btn-outline">Home</a>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <h1 class="page-title">Members Area</h1>
+    <p class="page-subtitle">Welcome back. Select a tool to get started.</p>
+
+    <div class="tools-grid">
+      <a href="prompt-wizard.html" class="tool-card">
+        <div class="tool-icon">&#x2728;</div>
+        <div class="tool-name">Prompt Wizard</div>
+        <div class="tool-desc">Build and refine AI prompts with guided templates.</div>
+      </a>
+      <a href="top-ai-companies.html" class="tool-card">
+        <div class="tool-icon">&#x1F3E2;</div>
+        <div class="tool-name">Top AI Companies</div>
+        <div class="tool-desc">Explore the leading companies shaping the AI landscape.</div>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Daidalos Solutions. All rights reserved.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0
+      const isCtrlOrCmd = isMac ? e.metaKey : e.ctrlKey
+
+      // Cmd/Ctrl+S: Save prompt
+      if (isCtrlOrCmd && e.key === 's') {
+        e.preventDefault()
+        savePrompt()
+      }
+
+      // Cmd/Ctrl+K: Focus search in sidebar
+      if (isCtrlOrCmd && e.key === 'k') {
+        e.preventDefault()
+        const searchInput = document.querySelector('.sidebar-search') as HTMLInputElement
+        if (searchInput) {
+          searchInput.focus()
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [formData])
