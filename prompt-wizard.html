@@ -3,40 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prompt Wizard</title>
+  <title>Prompt Wizard — Daidalos Solutions</title>
   <style>
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 0;
+      min-height: 100vh;
       background: #f5f6fa;
       font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .site-header {
+      background: #fff;
+      border-bottom: 1px solid #e3e6ef;
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-header a { display: flex; align-items: center; text-decoration: none; }
+    .logo-image { max-width: 220px; width: 100%; height: auto; display: block; }
+    .btn-outline {
+      background: none;
+      border: 2px solid #273c75;
+      color: #273c75;
+      border-radius: 6px;
+      padding: 0.5rem 1.4rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .btn-outline:hover { background: #273c75; color: #fff; }
+
+    .main-content {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
     }
-    .iframe-container {
-      width: 100vw;
-      max-width: 1200px;
-      height: 90vh;
-      margin-top: 2rem;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.12);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #fff;
+    .coming-soon-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #4078c0 0%, #273c75 100%);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
     }
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
+    .main-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #273c75;
+      margin: 0 0 1rem 0;
+    }
+    .main-content p {
+      font-size: 1.15rem;
+      color: #777;
+      max-width: 480px;
+      line-height: 1.7;
+      margin: 0 0 2.5rem 0;
+    }
+    .icon {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .site-footer {
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.85rem;
+      color: #aaa;
+      border-top: 1px solid #e3e6ef;
       background: #fff;
     }
   </style>
 </head>
 <body>
-  <div class="iframe-container" style="width:100vw; height:100vh; max-width:none; margin-top:0; border-radius:0; box-shadow:none;">
-    <iframe src="http://localhost:5174/" style="width:100vw; height:100vh; min-height:100vh; border:none; background:#fff;"></iframe>
-  </div>
+  <header class="site-header">
+    <a href="members.html">
+      <img src="./logo.png" alt="Daidalos Solutions Logo" class="logo-image">
+    </a>
+    <a href="members.html" class="btn-outline">Back</a>
+  </header>
+
+  <main class="main-content">
+    <div class="icon">&#x2728;</div>
+    <div class="coming-soon-badge">Coming Soon</div>
+    <h1>Prompt Wizard</h1>
+    <p>We're putting the finishing touches on this tool. Check back soon to start building powerful AI prompts with guided templates.</p>
+    <a href="members.html" class="btn-outline">Return to Members Area</a>
+  </main>
+
+  <footer class="site-footer">
+    &copy; 2026 Daidalos Solutions. All rights reserved.
+  </footer>
 </body>
 </html>
